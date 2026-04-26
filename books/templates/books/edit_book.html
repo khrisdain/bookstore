@@ -1,0 +1,33 @@
+{% extends "books/layout.html" %}
+
+{% block title %}Edit {{ book.title }}{% endblock %}
+
+{% block content %}
+  <div class="max-w-xl mx-auto bg-white rounded-lg shadow p-8">
+    <h1 class="text-2xl font-bold mb-6">Edit Book</h1>
+
+    <form method="post" novalidate class="space-y-4">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="bg-red-100 text-red-800 px-4 py-2 rounded-md text-sm">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      {% for field in form %}
+        {% include "books/_form_field.html" %}
+      {% endfor %}
+
+      <div class="flex gap-3 pt-2">
+        <button type="submit"
+                class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">
+          Save Changes
+        </button>
+        <a href="{% url 'book_detail' book.id %}" class="px-4 py-2 text-gray-600 hover:text-gray-800">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

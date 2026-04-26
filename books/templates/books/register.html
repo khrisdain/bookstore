@@ -1,0 +1,33 @@
+{% extends "books/layout.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+  <div class="max-w-md mx-auto bg-white rounded-lg shadow p-8">
+    <h1 class="text-2xl font-bold mb-6">Create your account</h1>
+
+    <form method="post" novalidate class="space-y-4">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="bg-red-100 text-red-800 px-4 py-2 rounded-md text-sm">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      {% for field in form %}
+        {% include "books/_form_field.html" %}
+      {% endfor %}
+
+      <button type="submit"
+              class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700">
+        Register
+      </button>
+    </form>
+
+    <p class="text-sm text-gray-600 mt-4 text-center">
+      Already have an account?
+      <a href="{% url 'login' %}" class="text-indigo-600 hover:underline">Login</a>
+    </p>
+  </div>
+{% endblock %}
